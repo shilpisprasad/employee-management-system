@@ -4,6 +4,7 @@ import java.time.LocalDate;
 
 import org.hibernate.annotations.UpdateTimestamp;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -20,13 +21,17 @@ public class Attendance {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer attendence_id;
+    @Column(name = "attendence_id")
+    private Integer attendenceId;
 
-    private Integer emp_id;
+    @Column(name = "emp_id")
+    private Integer empId;
 
     @UpdateTimestamp
     private String mtime;
     private String status;
-    private LocalDate attendance_date;
+
+    @Column(name = "attendance_date")
+    private LocalDate attendanceDate;
 }
 

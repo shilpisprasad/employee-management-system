@@ -14,21 +14,21 @@ import com.example.employeemanegement.model.EmployeDTO;
 public interface AttendanceRepository extends JpaRepository<Attendance, Integer>{
 
 @Query("""
-        select new com.example.employeemanegement.model.EmployeDTO(e.empId, e.name, a.attendance_date, a.status)
+        select new com.example.employeemanegement.model.EmployeDTO(e.empId, e.name, a.attendanceDate, a.status)
         from Employee e
-        left join Attendance a on e.empId = a.emp_id and a.attendance_date= :date
+        left join Attendance a on e.empId = a.empId and a.attendanceDate= :date
         where e.adminId= :adminId
         and e.isActive= true
         """)
         List<EmployeDTO> findEmployeeStatusByAdminId(@Param("adminId") Integer adminId, 
                                                      @Param("date") LocalDate date);
 @Query("""
-        select new com.example.employeemanegement.model.EmployeDTO(e.empId, e.name, a.attendance_date, a.status)
-        from Employee e inner join Attendance a on e.empId = a.emp_id 
+        select new com.example.employeemanegement.model.EmployeDTO(e.empId, e.name, a.attendanceDate, a.status)
+        from Employee e inner join Attendance a on e.empId = a.empId 
         where e.adminId= :adminId
         and e.isActive= true
-        and month(a.attendance_date)= :month
-        and year(a.attendance_date)= :year
+        and month(a.attendanceDate)= :month
+        and year(a.attendanceDate)= :year
         """)
         List<EmployeDTO> getEmployeMonthlyReport(@Param("adminId") Integer adminid,
                                                 @Param("month") Integer month,
@@ -38,22 +38,22 @@ public interface AttendanceRepository extends JpaRepository<Attendance, Integer>
 @Query("""
         select count(a)
         from Attendance a
-        where a.emp_id = :empId
+        where a.empId = :empId
         and a.status = 'P'
-        and month(a.attendance_date) = month(current_date)
-        and year(a.attendance_date) = year(current_date)
+        and month(a.attendanceDate) = month(current_date)
+        and year(a.attendanceDate) = year(current_date)
         """)
 Integer countPresentDaysCurrentMonth(@Param("empId") Integer empId);
 
 @Query("""
 SELECT new com.example.employeemanegement.model.AttendanceDTO(
-    a.attendance_date,
+    a.attendanceDate,
     a.status,
     a.mtime
 )
 FROM Attendance a
-WHERE a.emp_id = :empId
-AND a.attendance_date >= :joinDate
+WHERE a.empId = :empId
+AND a.attendanceDate >= :joinDate
 """)
 List<AttendanceDTO> getAttendanceData(
         @Param("empId") int empId,
@@ -63,10 +63,11 @@ List<AttendanceDTO> getAttendanceData(
 @Query("""
         select count(a)
         from Attendance a
-        where a.emp_id = :empId
+        where a.empId = :empId
         and a.status = 'P'
-        and month(a.attendance_date) = :month
-        and year(a.attendance_date) = :year
+        and month(a.attendanceDate) = :month
+        and year(a.attendanceDate) = :year
         """)
 Integer countPresentDaysGivenMonth(@Param("empId") Integer empId, @Param("month") Integer month, @Param("year") Integer year);
+Attendance findByEmpIdAndAttendanceDate(int empId, LocalDate attendanceDate);
 }

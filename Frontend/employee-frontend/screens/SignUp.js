@@ -86,7 +86,7 @@ export default function SignUp({ navigation }){
         <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
         <ScrollView contentContainerStyle={{ flexGrow: 1 }} keyboardShouldPersistTaps="handled">
          <View style={styles.container}>
-         <View style={styles.loginBox1}>
+         <View style={styles.loginBox}>
           <Text style={styles.title}>Employee & Project Management</Text>
           <Image source={require('../assets/p1.png')} style={styles.img1} resizeMode="contain" />
             <Text style={styles.normalText}>Name</Text>

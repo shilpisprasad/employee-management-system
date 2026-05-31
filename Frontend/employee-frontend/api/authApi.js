@@ -1,6 +1,6 @@
 import { Platform } from 'react-native';
 
-const DEV_MACHINE_IP = '192.168.1.104';
+const DEV_MACHINE_IP = '192.168.1.103';
 const API_HOST = Platform.OS === 'web' ? 'localhost' : DEV_MACHINE_IP;
 const base_Url = `http://${API_HOST}:8080`;
 
@@ -95,5 +95,27 @@ export async function getAttendance( emp_id,token){
     if(!res.ok) throw new Error(data.message);
     return data;
 }
+//http://localhost:8080/admin/attendance/status
+{
+  
+}
+export async function updateAttendence(emp_id,attendance_date,status, token){
+    const res = await request(`${base_Url}/admin/attendance/status`,
+                            {method: 'POST',
+                            headers: {'Content-Type': 'application/json',
+                                 'Authorization': `Bearer ${token}`
+                            },
+                            body:JSON.stringify({
+                                        "emp_id": emp_id,
+                                         "attendance_date": attendance_date,
+                                        "status": status
+                                 })
+                            })
+
+    const data= await res.json();
+    if(!res.ok) throw new Error(data.message);
+    return data;
+}
+//export async function getAndUpdateAttendece()
 
 

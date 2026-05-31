@@ -43,9 +43,18 @@ public class AttendanceController {
         return ResponseEntity.ok(new ApiResponse("Attendance home fetched successfully", employees));
     }
 
+    // @PostMapping("/status")
+    // public ResponseEntity<ApiResponse> employeeStatus(@RequestHeader("Authorization") String authHeader,
+    //                                                   @RequestBody attendenceDto attendence) {
+    //     String token = authHeader.replace("Bearer ", "");
+    //     jwtService.validateRole(token, "ADMIN");
+    //     Integer adminId = jwtService.extractId(token);
+    //     attendanceService.saveStatus(adminId, attendence);
+    //     return ResponseEntity.ok(new ApiResponse("Employee attendance saved successfully"));
+    // }
     @PostMapping("/status")
     public ResponseEntity<ApiResponse> employeeStatus(@RequestHeader("Authorization") String authHeader,
-                                                      @RequestBody attendenceDto attendence) {
+                                                      @RequestBody AttendanceDTO attendence) {
         String token = authHeader.replace("Bearer ", "");
         jwtService.validateRole(token, "ADMIN");
         Integer adminId = jwtService.extractId(token);

@@ -16,7 +16,6 @@ export const styles = StyleSheet.create({
     backgroundColor: 'rgba(255, 255, 255, 0.88)',
     borderRadius: 16,
     padding: 22,
-   
   },
   title: {
     fontSize: 24,
@@ -33,6 +32,7 @@ export const styles = StyleSheet.create({
     marginBottom: 10,
     tintColor: '#377479',
   },
+  
   toggleRow: { flexDirection: 'row', marginBottom: 26, width: '100%', borderRadius: 10 },
   toggleBtn: {
     flex: 1,
@@ -47,7 +47,6 @@ export const styles = StyleSheet.create({
   activeText: { color: '#fff' },
   input: {
     width: '100%',
-    backgroundColor: '#fff',
     borderWidth: 1,
     borderColor: '#d0d0d0',
     padding: 14,
@@ -181,7 +180,53 @@ clenderclose:{
 clenderclosetext:{
                                     color: 'white',
                                     textAlign: 'center'
-                                }
+                                },
+head:{
+   width: '100%',
+   height: 100,
+    backgroundColor: '#f7fffc',
+    padding: 5,
+    elevation: 5,
 
+   flexDirection: 'row',
+   justifyContent: 'space-between',
 
+   alignItems: 'flex-end',
+},
+profile:{
+    width: 44,
+    height: 42,
+    borderRadius: 22,
+  },
+  
+menu:{
+    width: 40,
+    height: 40,
+    
+  },
+border:{
+  flex:1,
+  width: '100%',
+  borderRadius:14,
+  justifyContent: 'space-between',
+  padding:10,
+ backgroundColor: '#46b2c057',
+ marginBottom:10,
+},
+scroll:{
+  flex:6
+},
+employeeList:{backgroundColor: 'rgba(26, 14, 4, 0.43)',
+              borderRadius: 16, 
+              padding: 10,
+              margin: 2,
+               flexDirection: 'row',
+               alignItems:'center'
+            },
+simpleHead:{fontSize:16, color:'#0608069f', fontWeight: 'bold'  },
+row:{
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+},
 });

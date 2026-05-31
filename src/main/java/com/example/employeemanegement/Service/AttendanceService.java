@@ -36,34 +36,39 @@ public class AttendanceService {
         return attendanceRepository.findEmployeeStatusByAdminId(adminId, attendanceDate);
     }
 
-    public void saveStatus(Integer adminId, attendenceDto attendence) {
+    public void saveStatus(Integer adminId, AttendanceDTO attendence) {
         getActiveAdmin(adminId);
         LocalDate attendanceDate = attendence.getAttendance_date();
+        int empId = attendence.getEmp_id();
+        String status = attendence.getStatus().toUpperCase();
 
-        for (Attendance empAttendance : attendence.getAttendence()) {
-            int empId = empAttendance.getEmp_id();
-            String status = empAttendance.getStatus().toUpperCase();
-
-            if (!status.equals("P") && !status.equals("A") && !status.equals("H")) {
-                throw new UserException("Status must be P, A, or H");
-            }
-
-            Employee employee = employeeRepository.findById(empId)
-                    .orElseThrow(() -> new UserException("Employee Not Found"));
-
-            if (!employee.getAdminId().equals(adminId)) {
-                throw new UserException("You cannot mark attendance for this employee");
-            }
-
-            empAttendance.setStatus(status);
-            empAttendance.setAttendance_date(attendanceDate);
-            attendanceRepository.save(empAttendance);
+        if (!status.equals("P") && !status.equals("A") && !status.equals("H")) {
+            throw new UserException("Status must be P, A, or H");
         }
+
+        Employee employee = employeeRepository.findById(empId)
+                .orElseThrow(() -> new UserException("Employee Not Found"));
+
+        if (!employee.getAdminId().equals(adminId)) {
+            throw new UserException("You cannot mark attendance for this employee");
+        }
+        Attendance attendance = attendanceRepository.findByEmpIdAndAttendanceDate(empId, attendanceDate);
+
+        if(attendance != null){
+            attendance.setStatus(status);
+        } else {
+            
+            attendance = new Attendance();
+            attendance.setEmpId(empId);
+            attendance.setAttendanceDate(attendanceDate);
+            attendance.setStatus(status);
+        }
+        attendanceRepository.save(attendance);
     }
     public void saveEmployeeStatus(Integer adminId, Attendance attendence){
          getActiveAdmin(adminId);
 
-         int empId= attendence.getEmp_id();
+         int empId= attendence.getEmpId();
          String status= attendence.getStatus().toUpperCase();
     
         if (!status.equals("P") && !status.equals("A") && !status.equals("H")) {
@@ -113,3 +118,28 @@ public class AttendanceService {
     
 }
 
+
+    // public void saveStatus(Integer adminId, attendenceDto attendence) {
+    //     getActiveAdmin(adminId);
+    //     LocalDate attendanceDate = attendence.getAttendance_date();
+
+    //     for (Attendance empAttendance : attendence.getAttendence()) {
+    //         int empId = empAttendance.getEmp_id();
+    //         String status = empAttendance.getStatus().toUpperCase();
+
+    //         if (!status.equals("P") && !status.equals("A") && !status.equals("H")) {
+    //             throw new UserException("Status must be P, A, or H");
+    //         }
+
+    //         Employee employee = employeeRepository.findById(empId)
+    //                 .orElseThrow(() -> new UserException("Employee Not Found"));
+
+    //         if (!employee.getAdminId().equals(adminId)) {
+    //             throw new UserException("You cannot mark attendance for this employee");
+    //         }
+
+    //         empAttendance.setStatus(status);
+    //         empAttendance.setAttendance_date(attendanceDate);
+    //         attendanceRepository.save(empAttendance);
+    //     }
+    // }

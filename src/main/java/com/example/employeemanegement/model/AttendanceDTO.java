@@ -13,9 +13,15 @@ import lombok.Setter;
 @Getter
 @Setter
 public class AttendanceDTO {
-
+    private int emp_id;
     private LocalDate attendance_date;
     private String status;
     private String mtime;
+
+    public AttendanceDTO(LocalDate attendance_date, String status, String mtime) {
+        this.attendance_date = attendance_date;
+        this.status = status;
+        this.mtime = mtime;
+    }
 
 }

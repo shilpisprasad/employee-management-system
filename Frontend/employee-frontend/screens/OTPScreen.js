@@ -27,6 +27,7 @@ const [loading, setLoading] = useState(false)
             const data = await getHomeData(msg_token.data, role)
             if(role.toLowerCase() == "admin"){
                  console.log(data)
+                 navigation.navigate('HomeScreen', {token: msg_token.data, homeData: data});
             }
             else{
                 console.log(data)
